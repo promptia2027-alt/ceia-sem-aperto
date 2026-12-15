@@ -27,7 +27,18 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<!-- PIXEL: cole aqui o Super Pixel (Pixel X) ou o pixel da Meta quando o dono definir. -->
+<!-- Pixel da Meta · La Chef (1152266314475055). A compra (Purchase) é enviada pela Kiwify. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1152266314475055');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Ceia sem aperto',value:19.90,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1152266314475055&ev=PageView&noscript=1"/></noscript>
 <style>
 :root{
   --vinho:#7A1F2B; --vinho-esc:#5A1620; --vinho-fundo:#3A0F15;
@@ -415,7 +426,13 @@ strong{font-weight:700}
   if(/kiwify/i.test(url) && Object.keys(origem).length){
     try{var u=new URL(url); Object.keys(origem).forEach(function(k){u.searchParams.set(k,origem[k]);}); url=u.toString();}catch(e){}
   }
-  document.querySelectorAll("[data-checkout]").forEach(function(a){a.href=url;});
+  document.querySelectorAll("[data-checkout]").forEach(function(a){
+    a.href=url;
+    // Avisa o pixel que a pessoa foi para o checkout.
+    a.addEventListener("click",function(){
+      try{ if(window.fbq){ fbq('track','InitiateCheckout',{content_name:'Ceia sem aperto',value:19.90,currency:'BRL'}); } }catch(e){}
+    });
+  });
 })();
 </script>
 </body>
